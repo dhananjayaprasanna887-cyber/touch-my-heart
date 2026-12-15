@@ -236,6 +236,72 @@ button {
   font-size: 90px;
   animation: beat 1.4s infinite;
 }
+
+  
+.counterCard {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 380px;
+  padding: 30px 20px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.78);
+  border: 1px solid white;
+  box-shadow: 0 12px 35px #d96c9c55;
+  animation: appear .9s ease;
+}
+
+.counterCard h1 {
+  margin: 12px 0;
+  color: #b52d69;
+}
+
+.counterCard p {
+  color: #a52c64;
+}
+
+.totalDays {
+  font-size: 48px;
+  font-weight: bold;
+  color: #d83c79;
+  margin: 25px 0;
+}
+
+.totalDays small {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.timeGrid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.timeGrid div {
+  padding: 15px 5px;
+  border-radius: 18px;
+  background: #ffe5ef;
+}
+
+.timeGrid strong {
+  display: block;
+  font-size: 30px;
+  color: #b52d69;
+}
+
+.timeGrid small {
+  font-size: 13px;
+  color: #a52c64;
+}
+
+.counterMessage {
+  font-style: italic;
+  margin-top: 20px;
+}
+
 </style>
 </head>
 
