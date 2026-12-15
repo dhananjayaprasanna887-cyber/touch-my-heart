@@ -630,9 +630,17 @@ function showScreen(id) {
   document.getElementById(id).classList.add("active");
 }
 
+
 function openHeart() {
+  const music = document.getElementById("bgMusic");
+
+  music.play().catch(error => {
+    console.log("Music playback failed:", error);
+  });
+
   showScreen("heartScreen");
 }
+
 
 function startMessages() {
   if (busy) return;
