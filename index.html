@@ -833,6 +833,24 @@ function updateTogetherCounter() {
   document.getElementById("totalDays").textContent = totalDays;
 }
 
+  
+function openLetter() {
+
+  const envelope = document.getElementById("envelope");
+  const hint = document.getElementById("tapHint");
+  const paper = document.getElementById("letterPaper");
+
+  envelope.classList.add("open");
+  hint.style.opacity = "0";
+
+  setTimeout(() => {
+    envelope.style.display = "none";
+    hint.style.display = "none";
+    paper.classList.add("show");
+  }, 1000);
+}
+
+
 function restart() {
 
   currentMessage = 0;
