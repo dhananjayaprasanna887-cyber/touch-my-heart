@@ -453,37 +453,42 @@ messageScreen.addEventListener("pointerup", function(e) {
   }
 });
 
+
 function nextMessage() {
 
   if (busy) return;
 
   busy = true;
 
-  createSmoke();
-
   const card = document.getElementById("messageCard");
 
-  card.style.transition = "opacity .35s, transform .35s";
-  card.style.opacity = "0";
-  card.style.transform = "translateY(-45px)";
+  createSmoke();
+
+  card.style.animation = "disappear .55s ease forwards";
+
+  const oldPhoto = activePhoto === "A" ? photoA : photoB;
+
+  oldPhoto.classList.remove("visible");
 
   setTimeout(() => {
 
     if (currentMessage < messages.length - 1) {
-      currentMessage++;
-      showMessage(false);
-    } else {
-      showScreen("finalScreen");
-    }
 
-    card.style.opacity = "1";
-    card.style.transform = "translateY(0)";
-    card.style.transition = "";
+      currentMessage++;
+
+      showMessage(false);
+
+    } else {
+
+      showScreen("finalScreen");
+
+    }
 
     busy = false;
 
-  }, 650);
+  }, 600);
 }
+
 
 function restart() {
 
