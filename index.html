@@ -15,94 +15,130 @@
 
 body {
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   overflow: hidden;
   font-family: Georgia, serif;
-  background:
-    radial-gradient(circle at 50% 40%, #ffe4f0, transparent 55%),
-    linear-gradient(135deg, #ffd9e9, #f8b8d1, #fce5ef);
+  background: linear-gradient(145deg,#ffe5ef,#f8b5d0,#fce8f1);
+  color: #a52c64;
 }
 
-.container {
+.screen {
+  min-height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
   text-align: center;
   padding: 25px;
-  z-index: 2;
+}
+
+.screen.active {
+  display: flex;
 }
 
 .heart {
-  font-size: 105px;
-  filter: drop-shadow(0 0 20px #ff70a9);
-  animation: heartbeat 1.5s infinite;
-  margin-bottom: 28px;
+  font-size: 115px;
+  cursor: pointer;
+  animation: beat 1.4s infinite;
+  filter: drop-shadow(0 0 22px #ff75a9);
+  user-select: none;
+}
+
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
 }
 
 h1 {
-  color: #a52c64;
-  font-size: 30px;
-  margin-bottom: 15px;
+  font-size: 32px;
+  margin-bottom: 18px;
 }
 
 p {
-  color: #a34b70;
-  font-size: 17px;
-  margin-bottom: 35px;
+  font-size: 18px;
+  line-height: 1.7;
 }
 
 button {
   border: none;
-  padding: 16px 32px;
   border-radius: 40px;
+  padding: 16px 32px;
+  margin-top: 30px;
   color: white;
-  background: linear-gradient(135deg, #f46b9e, #d83c79);
+  background: linear-gradient(135deg,#f46b9e,#d83c79);
   font-size: 15px;
   letter-spacing: 1px;
   box-shadow: 0 8px 25px #df6c9c66;
   cursor: pointer;
 }
 
-button:active {
-  transform: scale(.95);
+.message {
+  max-width: 340px;
+  background: #ffffff80;
+  border: 1px solid #ffffff;
+  border-radius: 25px;
+  padding: 30px 22px;
+  box-shadow: 0 10px 35px #d96c9c33;
+  animation: appear .7s ease;
 }
 
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.12); }
-}
-
-.sparkle {
-  position: absolute;
-  color: white;
-  animation: float 5s infinite ease-in-out;
-  opacity: .8;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-35px); }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 </style>
 </head>
 
 <body>
 
-<div class="sparkle" style="top:15%;left:15%">✦</div>
-<div class="sparkle" style="top:25%;right:18%">♡</div>
-<div class="sparkle" style="bottom:20%;left:20%">✧</div>
-<div class="sparkle" style="bottom:15%;right:15%">♡</div>
-
-<div class="container">
+<section class="screen active" id="welcome">
   <div class="heart">💗</div>
-
   <h1>Touch My Heart</h1>
-
   <p>Someone has a little surprise for you...</p>
+  <button onclick="openHeart()">OPEN MY HEART ♡</button>
+</section>
 
-  <button onclick="alert('Your surprise is waiting... ❤️')">
-    OPEN MY HEART ♡
-  </button>
-</div>
+<section class="screen" id="touch">
+  <h1>A Little Surprise For You</h1>
+  <p>Touch the heart to reveal a message ♡</p>
+  <div class="heart" onclick="showMessage()">💗</div>
+</section>
+
+<section class="screen" id="message">
+  <div class="message">
+    <div style="font-size:45px;margin-bottom:15px">💌</div>
+    <h1>For You</h1>
+    <p>
+      You are one of the most beautiful
+      parts of my life. ❤️
+      <br><br>
+      Every moment with you is a
+      memory worth keeping.
+    </p>
+    <div style="font-size:30px;margin-top:20px">💕</div>
+  </div>
+  <button onclick="goBack()">READ AGAIN ♡</button>
+</section>
+
+<script>
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+function openHeart() {
+  showScreen("touch");
+}
+
+function showMessage() {
+  showScreen("message");
+}
+
+function goBack() {
+  showScreen("touch");
+}
+</script>
 
 </body>
 </html>
