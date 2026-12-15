@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Touch My Heart ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Georgia, serif;
+  background:
+    radial-gradient(circle at 50% 40%, #ffe4f0, transparent 55%),
+    linear-gradient(135deg, #ffd9e9, #f8b8d1, #fce5ef);
+}
+
+.container {
+  text-align: center;
+  padding: 25px;
+  z-index: 2;
+}
+
+.heart {
+  font-size: 105px;
+  filter: drop-shadow(0 0 20px #ff70a9);
+  animation: heartbeat 1.5s infinite;
+  margin-bottom: 28px;
+}
+
+h1 {
+  color: #a52c64;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #a34b70;
+  font-size: 17px;
+  margin-bottom: 35px;
+}
+
+button {
+  border: none;
+  padding: 16px 32px;
+  border-radius: 40px;
+  color: white;
+  background: linear-gradient(135deg, #f46b9e, #d83c79);
+  font-size: 15px;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 25px #df6c9c66;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+.sparkle {
+  position: absolute;
+  color: white;
+  animation: float 5s infinite ease-in-out;
+  opacity: .8;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-35px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sparkle" style="top:15%;left:15%">✦</div>
+<div class="sparkle" style="top:25%;right:18%">♡</div>
+<div class="sparkle" style="bottom:20%;left:20%">✧</div>
+<div class="sparkle" style="bottom:15%;right:15%">♡</div>
+
+<div class="container">
+  <div class="heart">💗</div>
+
+  <h1>Touch My Heart</h1>
+
+  <p>Someone has a little surprise for you...</p>
+
+  <button onclick="alert('Your surprise is waiting... ❤️')">
+    OPEN MY HEART ♡
+  </button>
+</div>
+
+</body>
+</html>
